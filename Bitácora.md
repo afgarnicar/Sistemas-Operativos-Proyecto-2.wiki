@@ -80,3 +80,36 @@ public class MiPrimerRobot implements Directions{
 
 <img width="966" height="718" alt="image" src="https://github.com/user-attachments/assets/ced3ac8a-4129-42a7-b63a-56ff980aa666" />
 <img width="846" height="719" alt="image" src="https://github.com/user-attachments/assets/7b450a54-c1b0-4e5f-bfd4-5afb453f00eb" />
+
+***
+
+## Ejercicio 4
+
+### codigo:
+`import kareltherobot.*;
+import java.awt.Color;
+
+class Racer extends Robot {
+
+    public Racer(int Street, int Avenue, Direction direction, int beeps) {
+        super(Street, Avenue, direction, beeps);
+        World.setupThread(this);
+    }
+
+    public void race() {
+        while (!nextToABeeper()) {
+            move();
+        }
+        pickBeeper();
+        turnOff();
+    }
+
+    public void run() {
+        race();
+    }
+}
+public static void main(String[] args) {
+    Racer first = new Racer(1, 1, East, 0);
+    Racer second = new Racer(2, 1, East, 0);
+}
+`
